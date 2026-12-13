@@ -1,0 +1,173 @@
+============================================================
+              LEAVEFLOW - GITHUB PROJECT DETAILS
+============================================================
+
+1. PROJECT INFORMATION
+------------------------------------------------------------
+Project Name       : Employee Leave Management System
+Application Name   : LeaveFlow
+Developer          : Harshit Ranjan
+Project Type       : Full-Stack Flask Web Application
+Development OS     : Ubuntu Linux VM
+Development Editor : Visual Studio Code
+Local Directory    : /home/labuser/Desktop/EmployeeLeaveManagementSystem
+
+2. GITHUB REPOSITORY INFORMATION
+------------------------------------------------------------
+GitHub Username    : harshits-world
+Repository Name    : EmployeeLeaveManagementSystem
+Repository URL     : https://github.com/harshits-world/EmployeeLeaveManagementSystem.git
+Default Local Branch : main
+Remote Name        : origin
+Tracking Branch    : origin/main
+
+3. COMMIT INFORMATION
+------------------------------------------------------------
+Current Commit ID  : 22de01fae54d5fa1d7861ba35c13216fa9f82b8c
+Original Submission Commit:
+ca5df0abd5db4a12bf5eaabc76287fea8644e986
+
+Latest Commit Date : 2026-12-13 19:31:45 +0530
+Latest Commit By   : Harshit Ranjan
+Latest Commit Msg  : Screenshots of Project Structure, Dashboards, etc
+
+4. RECENT COMMIT HISTORY
+------------------------------------------------------------
+22de01f | 2026-12-13 | Harshit Ranjan | Screenshots of Project Structure, Dashboards, etc
+889a420 | 2026-12-13 | Harshit Ranjan | Add README for LeaveFlow screenshots
+ca5df0a | 2026-12-13 | Harshit Ranjan | Complete LeaveFlow application and submission documentation
+99a3a60 | 2026-12-13 | Harshit Ranjan | Improve session compatibility and code quality
+66f5ea4 | 2026-12-13 | Harshit Ranjan | Complete Flask API, client dashboard and 25 passing tests
+
+5. GIT STATUS
+------------------------------------------------------------
+## main...origin/main
+
+6. TECHNOLOGY STACK
+------------------------------------------------------------
+Programming Language : Python 3.8.10
+Backend Framework    : Flask 3.0.3
+Database             : SQLite
+ORM                  : SQLAlchemy
+Authentication       : JWT
+Sessions             : Flask-Session
+Caching              : Flask-Caching
+Frontend             : HTML, CSS, Bootstrap 5
+JavaScript           : jQuery AJAX
+Testing              : Pytest
+Version Control      : Git
+Repository Hosting   : GitHub
+
+7. APPLICATION INFORMATION
+------------------------------------------------------------
+Backend API Port     : 5000
+Frontend Client Port : 5001
+
+Backend URL:
+http://127.0.0.1:5000
+
+Frontend URL:
+http://127.0.0.1:5001
+
+8. AUTOMATED TESTING
+------------------------------------------------------------
+Total Tests          : 25
+Last Reported Passed : 25
+Last Reported Failed : 0
+Previously Reported Coverage : 80%
+
+Note: These are recorded development results, not a new
+test execution. Run Pytest again to verify current results.
+
+Testing Command:
+python -m pytest -v
+
+Coverage Command:
+python -m pytest --cov=api_app/app --cov=client_app/app --cov-report=term-missing
+
+9. PROJECT FEATURES
+------------------------------------------------------------
+- Employee and administrator authentication
+- Role-based access control
+- Leave request creation
+- Leave request editing
+- Leave cancellation
+- Administrator approval and rejection
+- Employee and administrator dashboards
+- AJAX-based functionality
+- Dashboard statistics
+- Search and filtering
+- Pagination
+- CSV report export
+- Application logging
+- Caching and cache invalidation
+- Input validation
+- Automated Pytest testing
+
+10. SUBMISSION INFORMATION
+------------------------------------------------------------
+Repository:
+https://github.com/harshits-world/EmployeeLeaveManagementSystem.git
+
+Branch:
+main
+
+Current Commit:
+22de01fae54d5fa1d7861ba35c13216fa9f82b8c
+
+Required Submission Materials:
+- GitHub repository URL
+- Final commit ID
+- Complete source code
+- README documentation
+- requirements.txt
+- Automated Pytest tests
+- Screenshots or demonstration video
+- Test execution evidence
+
+11. IMPORTANT GIT COMMANDS
+------------------------------------------------------------
+Check status:
+git status
+
+Check remote:
+git remote -v
+
+View commit history:
+git log --oneline
+
+Get current commit:
+git rev-parse HEAD
+
+Download GitHub changes:
+git pull --ff-only origin main
+
+Stage changes:
+git add .
+
+Create commit:
+git commit -m "Describe changes"
+
+Upload changes:
+git push origin main
+
+12. SECURITY NOTES
+------------------------------------------------------------
+Never upload:
+- .env
+- Virtual environment
+- Database containing private information
+- Passwords or JWT tokens
+- Session files
+
+13. RECORD INFORMATION
+------------------------------------------------------------
+Generated On: 2026-12-13 14:05:38
+
+IMPORTANT:
+The current commit ID may change after future commits.
+Regenerate this file before final submission if needed.
+
+============================================================
+                    END OF DOCUMENT
+============================================================
