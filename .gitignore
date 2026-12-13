@@ -22,3 +22,23 @@ pytest_results.txt
 !.env.example
 .client_sessions/
 .pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+
+# Runtime data
+.client_sessions/
+*.db
+*.sqlite
+*.sqlite3
+logs/*.log
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+!.env.example
