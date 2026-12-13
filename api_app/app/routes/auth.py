@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
-from api_app.app.models import Employee
+from api_app.app.models import db, Employee
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
@@ -32,7 +32,7 @@ def login():
 @auth_bp.route("/me", methods=["GET"])
 @jwt_required()
 def current_user():
-    employee = Employee.query.get(int(get_jwt_identity()))
+    employee = db.session.get(Employee, int(get_jwt_identity()))
 
     if not employee:
         return jsonify({"error": "User not found"}), 404

@@ -30,6 +30,9 @@ def create_app(test_config=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(leaves_bp)
 
+    from api_app.app.routes.reports import reports_bp
+    app.register_blueprint(reports_bp)
+
     if not app.config.get("TESTING"):
         os.makedirs("logs", exist_ok=True)
 

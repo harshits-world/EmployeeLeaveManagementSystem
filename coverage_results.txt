@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.10, pytest-8.3.4, pluggy-1.5.0 -- /home/labuser/Desktop/EmployeeLeaveManagementSystem/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/labuser/Desktop/EmployeeLeaveManagementSystem
+configfile: pytest.ini
+testpaths: api_app/tests, client_app/tests
+plugins: flask-1.3.0, cov-5.0.0
+collecting ... collected 25 items
+
+api_app/tests/test_api.py::test_health_endpoint PASSED                   [  4%]
+api_app/tests/test_api.py::test_valid_login PASSED                       [  8%]
+api_app/tests/test_api.py::test_invalid_login PASSED                     [ 12%]
+api_app/tests/test_api.py::test_protected_endpoint_without_token PASSED  [ 16%]
+api_app/tests/test_api.py::test_current_user PASSED                      [ 20%]
+api_app/tests/test_api.py::test_create_leave PASSED                      [ 24%]
+api_app/tests/test_api.py::test_list_own_leaves PASSED                   [ 28%]
+api_app/tests/test_api.py::test_get_leave PASSED                         [ 32%]
+api_app/tests/test_api.py::test_update_pending_leave PASSED              [ 36%]
+api_app/tests/test_api.py::test_cancel_pending_leave PASSED              [ 40%]
+api_app/tests/test_api.py::test_invalid_date_range PASSED                [ 44%]
+api_app/tests/test_api.py::test_invalid_leave_type PASSED                [ 48%]
+api_app/tests/test_api.py::test_admin_cannot_apply_for_leave PASSED      [ 52%]
+api_app/tests/test_api.py::test_employee_cannot_approve PASSED           [ 56%]
+api_app/tests/test_api.py::test_other_employee_cannot_view_leave PASSED  [ 60%]
+api_app/tests/test_api.py::test_other_employee_cannot_edit_leave PASSED  [ 64%]
+api_app/tests/test_api.py::test_other_employee_cannot_cancel_leave PASSED [ 68%]
+api_app/tests/test_api.py::test_admin_approves_leave PASSED              [ 72%]
+api_app/tests/test_api.py::test_approved_leave_cannot_be_edited PASSED   [ 76%]
+api_app/tests/test_api.py::test_statistics PASSED                        [ 80%]
+api_app/tests/test_api.py::test_statistics_cache_invalidation PASSED     [ 84%]
+client_app/tests/test_client.py::test_login_page_loads PASSED            [ 88%]
+client_app/tests/test_client.py::test_dashboard_requires_login PASSED    [ 92%]
+client_app/tests/test_client.py::test_valid_client_login PASSED          [ 96%]
+client_app/tests/test_client.py::test_client_logout PASSED               [100%]
+
+=============================== warnings summary ===============================
+api_app/tests/test_api.py::test_current_user
+  /home/labuser/Desktop/EmployeeLeaveManagementSystem/api_app/app/routes/auth.py:35: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    employee = Employee.query.get(int(get_jwt_identity()))
+
+client_app/tests/test_client.py::test_login_page_loads
+client_app/tests/test_client.py::test_dashboard_requires_login
+client_app/tests/test_client.py::test_valid_client_login
+client_app/tests/test_client.py::test_client_logout
+  /home/labuser/Desktop/EmployeeLeaveManagementSystem/venv/lib/python3.8/site-packages/flask_session/filesystem/filesystem.py:57: DeprecationWarning: 'SESSION_FILE_DIR' is deprecated and will be removed in a future release. Instead pass FileSystemCache(directory, threshold, mode) instance as SESSION_CACHELIB.
+    warnings.warn(
+
+client_app/tests/test_client.py::test_login_page_loads
+client_app/tests/test_client.py::test_dashboard_requires_login
+client_app/tests/test_client.py::test_valid_client_login
+client_app/tests/test_client.py::test_client_logout
+  /home/labuser/Desktop/EmployeeLeaveManagementSystem/venv/lib/python3.8/site-packages/flask_session/filesystem/filesystem.py:75: DeprecationWarning: FileSystemSessionInterface is deprecated and will be removed in a future release. Instead use the CacheLib backend directly.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform linux, python 3.8.10-final-0 -----------
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+api_app/app/__init__.py               33      6    82%   34-49
+api_app/app/config.py                 11      0   100%
+api_app/app/models.py                 33      0   100%
+api_app/app/routes/__init__.py         0      0   100%
+api_app/app/routes/auth.py            23      2    91%   16, 38
+api_app/app/routes/leaves.py         177     30    83%   19-20, 30, 42, 51, 54, 59-60, 66, 69, 89, 121, 126, 134, 150, 155, 169, 174, 187, 211, 216, 222, 247, 250, 257, 263, 268, 295, 302-305
+api_app/app/services/__init__.py       0      0   100%
+client_app/app/__init__.py            94     44    53%   50-77, 81-84, 90, 106-107, 113, 129-136, 150-178
+client_app/app/config.py               0      0   100%
+----------------------------------------------------------------
+TOTAL                                371     82    78%
+
+======================= 25 passed, 9 warnings in 10.97s ========================

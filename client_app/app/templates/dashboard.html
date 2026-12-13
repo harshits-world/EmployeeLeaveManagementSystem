@@ -208,7 +208,38 @@
 
             </div>
 
-            <div class="table-responsive">
+            
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search employee, leave type or reason..."
+                        aria-label="Search leave requests">
+                </div>
+
+                <div class="col-md-3">
+                    <button
+                        type="button"
+                        id="searchButton"
+                        class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+
+                {% if user.role == "admin" %}
+                <div class="col-md-3">
+                    <a
+                        href="/client-api/reports/export"
+                        class="btn btn-outline-success w-100">
+                        Export CSV
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+<div class="table-responsive">
                 <table class="table table-hover">
 
                     <thead>
@@ -232,6 +263,23 @@
                     </tbody>
 
                 </table>
+            </div>
+
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <span id="paginationInfo" class="text-muted small"></span>
+
+                <div class="d-flex gap-2">
+                    <button type="button" id="prevPage"
+                        class="btn btn-outline-primary btn-sm">
+                        Previous
+                    </button>
+
+                    <button type="button" id="nextPage"
+                        class="btn btn-outline-primary btn-sm">
+                        Next
+                    </button>
+                </div>
             </div>
 
         </div>

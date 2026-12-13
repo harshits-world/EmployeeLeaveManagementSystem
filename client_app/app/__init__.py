@@ -8,6 +8,7 @@ from flask import (
     url_for, session, jsonify
 )
 from flask_session import Session
+from cachelib.file import FileSystemCache
 from flask_wtf.csrf import CSRFProtect, generate_csrf
 
 sess = Session()
@@ -27,9 +28,12 @@ def create_app(test_config=None):
         SECRET_KEY=os.environ.get(
             "CLIENT_SECRET_KEY", secrets.token_hex(32)
         ),
-        SESSION_TYPE="filesystem",
-        SESSION_FILE_DIR=os.path.join(
-            os.path.dirname(__file__), "..", "..", ".client_sessions"
+        SESSION_TYPE="cachelib",
+        SESSION_CACHELIB=FileSystemCache(
+            cache_dir=os.path.join(
+                os.path.dirname(__file__), "..", "..", ".client_sessions"
+            ),
+            threshold=500
         ),
         SESSION_PERMANENT=False,
         SESSION_COOKIE_HTTPONLY=True,
@@ -41,7 +45,7 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
-    os.makedirs(app.config["SESSION_FILE_DIR"], exist_ok=True)
+
 
     sess.init_app(app)
     csrf.init_app(app)
@@ -176,6 +180,59 @@ def create_app(test_config=None):
         )
 
         return jsonify(data), status
+
+
+    @app.route("/client-api/reports/leaves")
+    def client_search_leaves():
+        query = request.query_string.decode()
+        path = "/reports/leaves"
+
+        if query:
+            path += "?" + query
+
+        data, status = api_request("GET", path)
+        return jsonify(data), status
+
+    @app.route("/client-api/reports/export")
+    def client_export_leaves():
+        from flask import Response
+
+        user = session.get("user", {})
+
+        if not session.get("access_token"):
+            return jsonify({"error": "Not authenticated"}), 401
+
+        if user.get("role") != "admin":
+            return jsonify({"error": "Administrator access required"}), 403
+
+        try:
+            response = requests.get(
+                API_BASE + "/reports/export",
+                headers={
+                    "Authorization":
+                    "Bearer " + session["access_token"]
+                },
+                timeout=20
+            )
+
+            if response.status_code != 200:
+                return jsonify({
+                    "error": "Export failed"
+                }), response.status_code
+
+            return Response(
+                response.content,
+                mimetype="text/csv",
+                headers={
+                    "Content-Disposition":
+                    "attachment; filename=leave_report.csv"
+                }
+            )
+
+        except requests.RequestException:
+            return jsonify({
+                "error": "Backend unavailable"
+            }), 503
 
     @app.context_processor
     def inject_csrf():

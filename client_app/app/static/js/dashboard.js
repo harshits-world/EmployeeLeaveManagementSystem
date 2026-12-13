@@ -61,13 +61,35 @@ function statusBadge(status) {
     </span>`;
 }
 
+let currentPage = 1;
+let totalPages = 1;
+
 function loadLeaves() {
     const status = $("#statusFilter").val();
+    const search = $("#searchInput").val() || "";
 
-    apiCall("GET", API + "?status=" + encodeURIComponent(status))
+    const params = new URLSearchParams({
+        status: status,
+        search: search,
+        page: currentPage,
+        per_page: 10
+    });
+
+    apiCall("GET", "/client-api/reports/leaves?" + params.toString())
         .done(function(data) {
             leaveRecords = data.leaves;
+            totalPages = data.pages;
+
             renderLeaves(data.leaves);
+
+            $("#paginationInfo").text(
+                "Page " + data.page + " of " +
+                Math.max(data.pages, 1) +
+                " | " + data.total + " requests"
+            );
+
+            $("#prevPage").prop("disabled", !data.has_prev);
+            $("#nextPage").prop("disabled", !data.has_next);
         })
         .fail(showError);
 }
@@ -134,7 +156,36 @@ function refreshDashboard() {
     loadLeaves();
 }
 
-$("#statusFilter").on("change", loadLeaves);
+$("#statusFilter").on("change", function() {
+    currentPage = 1;
+    loadLeaves();
+});
+
+$("#searchButton").on("click", function() {
+    currentPage = 1;
+    loadLeaves();
+});
+
+$("#searchInput").on("keydown", function(event) {
+    if (event.key === "Enter") {
+        currentPage = 1;
+        loadLeaves();
+    }
+});
+
+$("#prevPage").on("click", function() {
+    if (currentPage > 1) {
+        currentPage--;
+        loadLeaves();
+    }
+});
+
+$("#nextPage").on("click", function() {
+    if (currentPage < totalPages) {
+        currentPage++;
+        loadLeaves();
+    }
+});
 
 $("#leaveForm").on("submit", function(event) {
     event.preventDefault();

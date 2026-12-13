@@ -12,3 +12,13 @@ logs/*.log
 instance/
 .client_sessions/
 pytest_results.txt
+
+# Security and runtime files
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.env.*
+!.env.example
+.client_sessions/
+.pytest_cache/
